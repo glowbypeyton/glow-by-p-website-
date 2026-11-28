@@ -25,6 +25,7 @@
 
 const crypto = require('crypto');
 const { getDatabase } = require('@netlify/database');
+const { findPhone } = require('./lib/square-phone');
 
 const SQUARE_VERSION = '2025-01-23';
 const SQUARE_API_BASE = 'https://connect.squareup.com/v2';
@@ -121,6 +122,12 @@ exports.handler = async function (event) {
       // Still record the payment even if the order lookup fails —
       // partial info (no line items) beats no record at all.
     }
+  }
+
+  // Phone isn't always on the pickup contact — check the Square
+  // customer profile too (see lib/square-phone.js).
+  if (!customerPhone) {
+    customerPhone = await findPhone({ orderId: payment.order_id, paymentId: payment.id, accessToken });
   }
 
   const totalAmount = payment.amount_money ? payment.amount_money.amount / 100 : 0;

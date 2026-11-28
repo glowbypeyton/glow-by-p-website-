@@ -13,7 +13,7 @@
  * ------------------------------------------------------------- */
 
 const SALE = {
-  name: 'Cyber Monday Preorder',
+  name: 'Cyber Monday',
   percent: 15,
   start: '2026-11-27T00:00:00-08:00', // Black Friday, midnight
   end: '2026-12-01T00:00:00-08:00',   // right after Cyber Monday ends

@@ -80,6 +80,7 @@ function renderOrders(orders) {
           '<div>' +
             '<h3 class="h-md">' + escapeHtml(o.customer_name || 'Guest') + '</h3>' +
             '<div class="order-meta mt-8">' + (o.customer_email ? escapeHtml(o.customer_email) : 'No email on file') + '</div>' +
+            '<div class="order-meta mt-8">' + (o.customer_phone ? '<a href="sms:' + escapeHtml(o.customer_phone) + '">' + escapeHtml(o.customer_phone) + '</a>' : 'No phone on file') + '</div>' +
           '</div>' +
           '<div style="text-align:right;">' +
             '<div class="order-total">' + formatMoney(o.total_amount) + '</div>' +

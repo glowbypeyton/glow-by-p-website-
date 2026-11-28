@@ -87,6 +87,7 @@ exports.handler = async function (event) {
   let items = [];
   let customerName = null;
   let customerEmail = null;
+  let customerPhone = null;
 
   // The payment webhook alone doesn't include line items or the
   // pickup contact info — fetch the full order for those.
@@ -113,6 +114,7 @@ exports.handler = async function (event) {
         if (recipient) {
           customerName = recipient.display_name || null;
           customerEmail = recipient.email_address || null;
+          customerPhone = recipient.phone_number || null;
         }
       }
     } catch (e) {
@@ -127,8 +129,8 @@ exports.handler = async function (event) {
   let inserted;
   try {
     inserted = await db.sql`
-      INSERT INTO orders (square_order_id, square_payment_id, customer_name, customer_email, items, total_amount, status)
-      VALUES (${payment.order_id || null}, ${payment.id}, ${customerName}, ${customerEmail}, ${JSON.stringify(items)}::jsonb, ${totalAmount}, 'paid')
+      INSERT INTO orders (square_order_id, square_payment_id, customer_name, customer_email, customer_phone, items, total_amount, status)
+      VALUES (${payment.order_id || null}, ${payment.id}, ${customerName}, ${customerEmail}, ${customerPhone}, ${JSON.stringify(items)}::jsonb, ${totalAmount}, 'paid')
       ON CONFLICT (square_payment_id) DO NOTHING
       RETURNING id
     `;

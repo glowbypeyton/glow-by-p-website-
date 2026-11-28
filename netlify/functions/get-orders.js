@@ -23,7 +23,7 @@ exports.handler = async function (event) {
 
   try {
     const orders = await db.sql`
-      SELECT id, square_order_id, square_payment_id, customer_name, customer_email, items, total_amount, status, created_at
+      SELECT id, square_order_id, square_payment_id, customer_name, customer_email, customer_phone, items, total_amount, status, created_at
       FROM orders ORDER BY created_at DESC
     `;
     return { statusCode: 200, body: JSON.stringify({ orders }) };

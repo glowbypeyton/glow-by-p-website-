@@ -165,7 +165,7 @@ exports.handler = async function (event) {
               type: 'PICKUP',
               pickup_details: {
                 schedule_type: 'ASAP',
-                note: 'PREORDER — PICKUP ONLY, no shipping. I will message you when your order is ready for pickup at Glow by P, Holistic Haven, Murrieta, CA, 92563.'
+                note: 'PREORDER — PICKUP ONLY, no shipping. Keep a lookout for a message when your order is ready for pick up! Pickup at Glow by P, Holistic Haven, Murrieta, CA, 92563.'
               }
             }
           ]

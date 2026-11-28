@@ -337,7 +337,7 @@ document.addEventListener('DOMContentLoaded', function () {
       // create-checkout.js labels every item "(Preorder)" in Square.
       // Stock is no longer shown or used to block purchases (it still
       // counts down on paid orders, for your own tracking).
-      note.textContent = 'Preorder — I will message you when your order is ready for pickup';
+      note.textContent = 'Preorder — keep a lookout for a message when your order is ready for pick up!';
       note.className = 'stock-note in';
       btn.textContent = btn.hasAttribute('data-buy-now') ? 'Preorder Now' : 'Preorder';
     });
@@ -477,7 +477,7 @@ document.addEventListener('DOMContentLoaded', function () {
         '<div>' +
           '<div class="svc-name-row"><h3 class="h-md">' + item.name + '</h3></div>' +
           '<div class="svc-meta">$' + item.price.toFixed(2) + ' each</div>' +
-          '<div class="stock-note in">Preorder — I will message you when your order is ready for pickup</div>' +
+          '<div class="stock-note in">Preorder — keep a lookout for a message when your order is ready for pick up!</div>' +
         '</div>' +
         '<div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">' +
           '<input type="number" min="1" value="' + item.qty + '" data-qty-input="' + item.id + '" style="width:60px;padding:8px;border:1px solid var(--line);text-align:center;border-radius:8px;">' +

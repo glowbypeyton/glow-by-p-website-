@@ -156,16 +156,16 @@ exports.handler = async function (event) {
           // Marks every order as in-store pickup — Square's hosted
           // checkout shows the pickup location's address (whatever is
           // set on this Location in your Square dashboard) and this
-          // note to the customer. schedule_type "ASAP" means Square
-          // computes the ready time from prep_time_duration instead of
-          // asking the customer to pick a time slot.
+          // note to the customer. schedule_type "ASAP" means the customer
+          // doesn't pick a time slot. No prep_time_duration is sent: every
+          // order is a preorder, so there's no set ready time — Peyton
+          // messages the customer when it's ready.
           fulfillments: [
             {
               type: 'PICKUP',
               pickup_details: {
                 schedule_type: 'ASAP',
-                prep_time_duration: 'PT2H',
-                note: 'PREORDER — PICKUP ONLY, no shipping. We will contact you when your order is ready to pick up at Glow by P, Holistic Haven, Murrieta, CA, 92563.'
+                note: 'PREORDER — PICKUP ONLY, no shipping. I will message you when your order is ready for pickup at Glow by P, Holistic Haven, Murrieta, CA, 92563.'
               }
             }
           ]

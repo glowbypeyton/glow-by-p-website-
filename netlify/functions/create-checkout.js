@@ -88,10 +88,11 @@ exports.handler = async function (event) {
       return { statusCode: 400, body: JSON.stringify({ error: 'An item in your cart is no longer available. Please remove it and try again.' }) };
     }
     const qty = Math.min(Math.max(parseInt(item.qty, 10) || 1, 1), 99);
-    // Every online order is a preorder. Labeled in the item name so it
-    // shows on Square's checkout, the receipt, and admin-orders.
+    // Every online order is a pickup-only preorder. Labeled in the item
+    // name because that's what Square prints on the receipt (the pickup
+    // note below shows at checkout but not on receipts).
     const lineItem = {
-      name: (String(product.name) + ' (Preorder)').slice(0, 500),
+      name: (String(product.name) + ' (Preorder - Pickup Only)').slice(0, 500),
       quantity: String(qty),
       base_price_money: {
         amount: Math.round(Number(product.price) * 100),

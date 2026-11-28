@@ -88,8 +88,10 @@ exports.handler = async function (event) {
       return { statusCode: 400, body: JSON.stringify({ error: 'An item in your cart is no longer available. Please remove it and try again.' }) };
     }
     const qty = Math.min(Math.max(parseInt(item.qty, 10) || 1, 1), 99);
+    // Every online order is a preorder. Labeled in the item name so it
+    // shows on Square's checkout, the receipt, and admin-orders.
     const lineItem = {
-      name: String(product.name).slice(0, 500),
+      name: (String(product.name) + ' (Preorder)').slice(0, 500),
       quantity: String(qty),
       base_price_money: {
         amount: Math.round(Number(product.price) * 100),
@@ -163,7 +165,7 @@ exports.handler = async function (event) {
               pickup_details: {
                 schedule_type: 'ASAP',
                 prep_time_duration: 'PT2H',
-                note: 'PICKUP ONLY — no shipping. Pick up in person at Glow by P, Holistic Haven, Murrieta, CA, 92563.'
+                note: 'PREORDER — PICKUP ONLY, no shipping. We will contact you when your order is ready to pick up at Glow by P, Holistic Haven, Murrieta, CA, 92563.'
               }
             }
           ]

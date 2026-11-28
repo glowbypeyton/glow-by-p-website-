@@ -314,7 +314,6 @@ document.addEventListener('DOMContentLoaded', function () {
     (root || document).querySelectorAll('[data-add-to-cart], [data-buy-now]').forEach(function (btn) {
       var stockAttr = btn.getAttribute('data-stock');
       if (stockAttr === null) return; // no stock tracking set for this button
-      var stock = parseInt(stockAttr, 10);
       var targetId = btn.getAttribute('data-stock-target');
       var note;
 
@@ -333,22 +332,14 @@ document.addEventListener('DOMContentLoaded', function () {
         }
       }
 
-      if (stock <= 0) {
-        note.textContent = 'Sold Out';
-        note.className = 'stock-note out';
-        btn.disabled = true;
-        btn.textContent = 'Sold Out';
-        btn.style.opacity = '0.5';
-        btn.style.cursor = 'not-allowed';
-        var cardEl = btn.closest('.product-card');
-        if (cardEl) cardEl.classList.add('sold-out');
-      } else if (stock <= 5) {
-        note.textContent = 'Only ' + stock + ' left';
-        note.className = 'stock-note low';
-      } else {
-        note.textContent = '';
-        note.className = 'stock-note in';
-      }
+      // Every online order is a preorder: the customer pays now
+      // (today's price, sale included) and picks it up once it's ready.
+      // create-checkout.js labels every item "(Preorder)" in Square.
+      // Stock is no longer shown or used to block purchases (it still
+      // counts down on paid orders, for your own tracking).
+      note.textContent = 'Preorder — pick up when ready';
+      note.className = 'stock-note in';
+      btn.textContent = btn.hasAttribute('data-buy-now') ? 'Preorder Now' : 'Preorder';
     });
   }
   /* Binds Add to Cart / Buy Now clicks within `root` (default: whole
@@ -486,6 +477,7 @@ document.addEventListener('DOMContentLoaded', function () {
         '<div>' +
           '<div class="svc-name-row"><h3 class="h-md">' + item.name + '</h3></div>' +
           '<div class="svc-meta">$' + item.price.toFixed(2) + ' each</div>' +
+          '<div class="stock-note in">Preorder — we\'ll reach out when it\'s ready for pickup</div>' +
         '</div>' +
         '<div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">' +
           '<input type="number" min="1" value="' + item.qty + '" data-qty-input="' + item.id + '" style="width:60px;padding:8px;border:1px solid var(--line);text-align:center;border-radius:8px;">' +
